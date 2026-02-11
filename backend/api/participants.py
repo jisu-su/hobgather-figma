@@ -44,28 +44,28 @@ def join_meeting(
             detail="정원이 초과되었습니다."
         )
 
-    # 3️⃣ 중복 참여 체크 (아직 구현 안됨)
-    # 같은 사용자가 이미 참여했는지 확인해야 함
-    # 안 하면 같은 사람이 여러 번 참여 가능해짐 (버그 발생)
+    # 3️⃣ 중복 참여 체크
+    existing = db.query(models.MeetingParticipant).filter(
+        models.MeetingParticipant.meeting_id == meeting_id,
+        models.MeetingParticipant.user_id == user_id
+    ).first()
 
-    # 예시 로직 (추후 구현)
-    # existing = db.query(models.MeetingParticipant).filter(
-    #     models.MeetingParticipant.meeting_id == meeting_id,
-    #     models.MeetingParticipant.user_id == user_id
-    # ).first()
-    #
-    # if existing:
-    #     raise HTTPException(status_code=400, detail="이미 참여한 모임입니다.")
+    # 이미 참여한 모임이면 중복 참여 불가
+    if existing:
+        raise HTTPException(status_code=400, detail="이미 참여한 모임입니다.")
 
     # 4️⃣ 참여 정보 저장
-    # MeetingParticipant 테이블에 새 레코드 생성
-    # new_participant = models.MeetingParticipant(
-    #     meeting_id=meeting_id,
-    #     user_id=user_id
-    # )
-    #
-    # db.add(new_participant)
-    # db.commit()
+    new_participant = models.MeetingParticipant(
+        meeting_id=meeting_id,
+        user_id=user_id
+    )
+
+    db.add(new_participant)
+    
+    # 💡 [중요] 만약 정원 충족형 모임이라면 여기서 바로 매칭 체크를 해야 합니다.
+    # 일단 저장 먼저!
+    db.commit()
+    db.refresh(new_participant) # 생성된 객체 업데이트
 
     return {"message": "참여 완료"}
 
