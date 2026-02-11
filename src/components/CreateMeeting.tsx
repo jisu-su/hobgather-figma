@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 export default function CreateMeeting() {
@@ -29,7 +29,7 @@ export default function CreateMeeting() {
   return (
     <div className="min-h-screen bg-white">
       <div className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-6 pt-8 pb-8">
-        <button 
+        <button
           onClick={() => navigate('/')}
           className="mb-4 p-2 -ml-2 hover:bg-white/20 rounded-full transition-colors"
         >
@@ -49,11 +49,10 @@ export default function CreateMeeting() {
                 key={cat.id}
                 type="button"
                 onClick={() => setFormData({ ...formData, category: cat.id })}
-                className={`p-4 rounded-2xl border-2 transition-all ${
-                  formData.category === cat.id
+                className={`p-4 rounded-2xl border-2 transition-all ${formData.category === cat.id
                     ? 'border-purple-500 bg-purple-50'
                     : 'border-gray-200 bg-white'
-                }`}
+                  }`}
               >
                 <div className="text-3xl mb-2">{cat.icon}</div>
                 <div className="text-sm font-semibold">{cat.label}</div>

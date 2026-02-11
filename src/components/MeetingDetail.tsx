@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, MapPin, Calendar, Users, Clock } from 'lucide-react';
 
 export default function MeetingDetail() {
@@ -40,7 +40,7 @@ export default function MeetingDetail() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-6 pt-8 pb-8">
-        <button 
+        <button
           onClick={() => navigate(-1)}
           className="mb-4 p-2 -ml-2 hover:bg-white/20 rounded-full transition-colors"
         >
@@ -137,8 +137,8 @@ export default function MeetingDetail() {
         <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
           <h3 className="font-bold mb-3">모임 설명</h3>
           <p className="text-gray-600 leading-relaxed">
-            주말 오후에 홍대 근처에서 축구하고 근처 맛집에서 삼겹살 먹으면서 
-            친해지는 시간을 가져요! 축구 실력은 상관없고, 재밌게 즐기는 게 
+            주말 오후에 홍대 근처에서 축구하고 근처 맛집에서 삼겹살 먹으면서
+            친해지는 시간을 가져요! 축구 실력은 상관없고, 재밌게 즐기는 게
             중요합니다. 운동 후 맛있는 음식과 함께 새로운 친구들을 만나보세요 😊
           </p>
         </div>

@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Home, Search, PlusCircle, MessageCircle, User } from 'lucide-react';
 
 export default function Root() {
@@ -16,7 +16,7 @@ export default function Root() {
   return (
     <div className="min-h-screen bg-white pb-20">
       <Outlet />
-      
+
       {/* Bottom Navigation - Purple */}
       <nav className="fixed bottom-0 left-0 right-0 bg-purple-600 safe-area-inset-bottom shadow-lg">
         <div className="max-w-md mx-auto px-4">
@@ -24,22 +24,20 @@ export default function Root() {
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
-              
+
               return (
                 <button
                   key={item.id}
                   onClick={() => navigate(item.path)}
                   className="flex flex-col items-center justify-center flex-1 h-full"
                 >
-                  <Icon 
-                    className={`w-6 h-6 mb-1 ${
-                      isActive ? 'text-white' : 'text-purple-200'
-                    }`}
+                  <Icon
+                    className={`w-6 h-6 mb-1 ${isActive ? 'text-white' : 'text-purple-200'
+                      }`}
                   />
-                  <span 
-                    className={`text-xs ${
-                      isActive ? 'text-white font-semibold' : 'text-purple-200'
-                    }`}
+                  <span
+                    className={`text-xs ${isActive ? 'text-white font-semibold' : 'text-purple-200'
+                      }`}
                   >
                     {item.label}
                   </span>

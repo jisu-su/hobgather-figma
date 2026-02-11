@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router-dom';
 import { Sparkles, Star } from 'lucide-react';
 import { motion } from 'motion/react';
 

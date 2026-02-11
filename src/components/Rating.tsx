@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Heart, Smile } from 'lucide-react';
 
 export default function Rating() {
@@ -19,21 +19,21 @@ export default function Rating() {
   ];
 
   const ratingCategories = [
-    { 
-      id: 'punctuality', 
-      label: '시간 엄수', 
+    {
+      id: 'punctuality',
+      label: '시간 엄수',
       icon: Clock,
       description: '약속 시간을 잘 지켰나요?'
     },
-    { 
-      id: 'manner', 
-      label: '매너', 
+    {
+      id: 'manner',
+      label: '매너',
       icon: Heart,
       description: '예의 바르고 배려심이 있었나요?'
     },
-    { 
-      id: 'kindness', 
-      label: '친절도', 
+    {
+      id: 'kindness',
+      label: '친절도',
       icon: Smile,
       description: '친절하고 함께하기 좋았나요?'
     },
@@ -53,10 +53,10 @@ export default function Rating() {
     // Check if all ratings are complete
     const allRated = teammates.every(teammate => {
       const rating = ratings[teammate.id];
-      return rating && 
-             rating.punctuality && 
-             rating.manner && 
-             rating.kindness;
+      return rating &&
+        rating.punctuality &&
+        rating.manner &&
+        rating.kindness;
     });
 
     if (!allRated) {
@@ -72,7 +72,7 @@ export default function Rating() {
     <div className="min-h-screen bg-white pb-24">
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-500 to-violet-500 text-white px-6 pt-8 pb-8">
-        <button 
+        <button
           onClick={() => navigate('/mypage')}
           className="mb-4 p-2 -ml-2 hover:bg-white/20 rounded-full transition-colors"
         >
@@ -94,7 +94,7 @@ export default function Rating() {
       {/* Rating Cards */}
       <div className="px-6 space-y-6">
         {teammates.map((teammate) => (
-          <div 
+          <div
             key={teammate.id}
             className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200"
           >
@@ -122,17 +122,16 @@ export default function Rating() {
                       <span className="font-semibold">{category.label}</span>
                     </div>
                     <p className="text-xs text-gray-500 mb-3">{category.description}</p>
-                    
+
                     <div className="flex gap-2">
                       {[1, 2, 3, 4, 5].map((score) => (
                         <button
                           key={score}
                           onClick={() => handleRating(teammate.id, category.id, score)}
-                          className={`flex-1 py-3 rounded-xl font-semibold transition-all ${
-                            currentRating >= score
+                          className={`flex-1 py-3 rounded-xl font-semibold transition-all ${currentRating >= score
                               ? 'bg-gradient-to-r from-purple-500 to-violet-500 text-white shadow-md scale-105'
                               : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
-                          }`}
+                            }`}
                         >
                           {score === 1 && '😞'}
                           {score === 2 && '😐'}

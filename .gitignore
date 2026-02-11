@@ -1,0 +1,59 @@
+# Frontend dependencies
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Database (SQLite)
+*.db
+*.sqlite3
+backend/app.db
+
+# IDE / Editor settings
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Local Only Documentation
+AI코드_셋업_가이드.md
+실전_개발_가이드.md
+개발_일지_20260212.md

@@ -1,47 +1,36 @@
-import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Star } from 'lucide-react';
+
+// 카테고리 타입 정의
+interface Category {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  color: string;
+  iconBg: string;
+  available: number;
+}
 
 export default function Home() {
   const navigate = useNavigate();
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const categories = [
-    {
-      id: 'sports',
-      icon: '⚽',
-      title: '스포츠',
-      description: '운동 후 함께 맛있는 식사',
-      color: 'bg-amber-50',
-      iconBg: 'bg-amber-100',
-      available: 3,
-    },
-    {
-      id: 'esports',
-      icon: '🎮',
-      title: 'e-스포츠 게임',
-      description: '롤·발로란트 함께 즐기기',
-      color: 'bg-blue-50',
-      iconBg: 'bg-blue-100',
-      available: 2,
-    },
-    {
-      id: 'music',
-      icon: '🎵',
-      title: '노래·공연',
-      description: '공연 함께 보고 이야기 나누기',
-      color: 'bg-pink-50',
-      iconBg: 'bg-pink-100',
-      available: 4,
-    },
-    {
-      id: 'hobby',
-      icon: '✨',
-      title: '아무개',
-      description: '트렌디한 취미 소모임',
-      color: 'bg-purple-50',
-      iconBg: 'bg-purple-100',
-      available: 5,
-    },
-  ];
+  useEffect(() => {
+    // 백엔드 API에서 카테고리 데이터 가져오기
+    fetch('http://localhost:8000/api/categories')
+      .then((res) => res.json())
+      .then((data) => {
+        setCategories(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error('카테고리 로딩 실패:', err);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <div className="min-h-screen bg-white">

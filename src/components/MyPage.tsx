@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { Star, AlertTriangle, Award, Calendar, Settings } from 'lucide-react';
 
 export default function MyPage() {
@@ -66,11 +66,10 @@ export default function MyPage() {
     return Array.from({ length: 5 }).map((_, i) => (
       <Star
         key={i}
-        className={`w-5 h-5 ${
-          i < Math.floor(rating)
+        className={`w-5 h-5 ${i < Math.floor(rating)
             ? 'text-yellow-500 fill-yellow-500'
             : 'text-gray-300'
-        }`}
+          }`}
       />
     ));
   };
@@ -129,20 +128,17 @@ export default function MyPage() {
             </div>
           </div>
 
-          <div className={`rounded-2xl p-4 shadow-sm border ${
-            userStats.noShowCount >= 3 
-              ? 'bg-red-50 border-red-200' 
+          <div className={`rounded-2xl p-4 shadow-sm border ${userStats.noShowCount >= 3
+              ? 'bg-red-50 border-red-200'
               : 'bg-white border-gray-200'
-          }`}>
+            }`}>
             <div className="flex items-center gap-2 mb-2">
-              <AlertTriangle className={`w-5 h-5 ${
-                userStats.noShowCount >= 3 ? 'text-red-500' : 'text-orange-500'
-              }`} />
+              <AlertTriangle className={`w-5 h-5 ${userStats.noShowCount >= 3 ? 'text-red-500' : 'text-orange-500'
+                }`} />
               <span className="text-sm text-gray-600">노쇼 횟수</span>
             </div>
-            <div className={`text-2xl font-bold ${
-              userStats.noShowCount >= 3 ? 'text-red-600' : 'text-orange-600'
-            }`}>
+            <div className={`text-2xl font-bold ${userStats.noShowCount >= 3 ? 'text-red-600' : 'text-orange-600'
+              }`}>
               {userStats.noShowCount}회
             </div>
           </div>
@@ -158,7 +154,7 @@ export default function MyPage() {
                   ⚠️ 경고: 노쇼 누적 주의
                 </div>
                 <div className="text-sm text-red-600">
-                  노쇼�� 3회 누적되면 서비스 이용이 제한됩니다. 
+                  노쇼�� 3회 누적되면 서비스 이용이 제한됩니다.
                   약속은 꼭 지켜주세요!
                 </div>
               </div>

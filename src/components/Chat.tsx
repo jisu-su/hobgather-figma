@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Search } from 'lucide-react';
 
 export default function Chat() {
@@ -52,7 +52,7 @@ export default function Chat() {
           {chatRooms.map((room) => (
             <button
               key={room.id}
-              onClick={() => {}}
+              onClick={() => { }}
               className="w-full bg-white rounded-2xl p-4 shadow-sm border border-gray-200 text-left hover:shadow-md transition-all"
             >
               <div className="flex items-center gap-4">

@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Users } from 'lucide-react';
 
 export default function CategoryDetail() {
@@ -67,7 +67,7 @@ export default function CategoryDetail() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <div className={`bg-gradient-to-r ${category.color} text-white px-6 pt-8 pb-24 relative`}>
-        <button 
+        <button
           onClick={() => navigate('/')}
           className="mb-6 p-2 -ml-2 hover:bg-white/20 rounded-full transition-colors"
         >
@@ -97,9 +97,9 @@ export default function CategoryDetail() {
                   D-{meeting.daysLeft}
                 </div>
               </div>
-              
+
               <p className="text-gray-600 text-sm mb-4">{meeting.description}</p>
-              
+
               <div className="flex items-center gap-4 text-sm text-gray-500">
                 <div className="flex items-center gap-1">
                   <Users className="w-4 h-4" />
@@ -116,7 +116,7 @@ export default function CategoryDetail() {
 
               {/* Progress Bar */}
               <div className="mt-4 bg-gray-100 rounded-full h-2 overflow-hidden">
-                <div 
+                <div
                   className="bg-gradient-to-r from-purple-500 to-violet-500 h-full rounded-full transition-all"
                   style={{ width: `${(meeting.current / meeting.total) * 100}%` }}
                 />
