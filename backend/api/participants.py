@@ -67,7 +67,19 @@ def join_meeting(
     db.commit()
     db.refresh(new_participant) # 생성된 객체 업데이트
 
-    return {"message": "참여 완료"}
+    # 5️⃣ 정원 충족형(immediate) 매칭 체크
+    # 다시 한번 현재 인원을 확인 (방금 추가된 본인 포함)
+    final_count = db.query(models.MeetingParticipant).filter(
+        models.MeetingParticipant.meeting_id == meeting_id
+    ).count()
+
+    # 조건: 매칭 방식이 '즉시(immediate)'이고, 인원이 꽉 찼다면
+    if meeting.matching_type == "immediate" and final_count >= meeting.max_participants:
+        from backend.services.matching_service import execute_matching
+        # 실제 매칭 로직 실행!
+        execute_matching(meeting_id, db)
+
+    return {"message": "참여 완료", "is_matched": meeting.status == "matched"}
 
 # 모임 참여 취소 API
 # DELETE /api/meetings/{meeting_id}/leave
